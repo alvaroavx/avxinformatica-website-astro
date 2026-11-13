@@ -49,4 +49,4 @@ En `astro dev`, el juego abre en `/vector-field/index.html`. La ruta `/vector-fi
 
 - [docs/23-rediseno-2026-10.md](docs/23-rediseno-2026-10.md): rediseño vigente.
 - [docs/README.md](docs/README.md): documentación IA First del 10-sep. Describe el sitio anterior al rediseño; consérvala como referencia histórica.
-- Estrategia y negocio: `../docs/` y `../avx-bussiness-plan/` en la carpeta de proyectos AVX.
+- Estrategia y negocio: `../avx-docs/` y `../avx-bussiness-plan/` en la carpeta de proyectos AVX.

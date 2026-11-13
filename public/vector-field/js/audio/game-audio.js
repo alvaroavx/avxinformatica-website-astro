@@ -1,3 +1,5 @@
+import { writePreference } from "../platform/storage.js";
+
 const STORAGE_KEY = "avx-vector-field-audio";
 const LAB_STORAGE_KEY = "avx-vector-field-audio-lab";
 
@@ -35,14 +37,14 @@ export class GameAudio {
   }
 
   readSettings() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch { return {}; } }
-  persist() { localStorage.setItem(STORAGE_KEY, JSON.stringify(this.settings)); }
+  persist() { writePreference(STORAGE_KEY, JSON.stringify(this.settings)); }
   readLab() { try { return JSON.parse(localStorage.getItem(LAB_STORAGE_KEY)) || {}; } catch { return {}; } }
   preset(id) { return { ...DEFAULT_PRESET, ...(this.lab[id] || {}) }; }
-  savePreset(id, changes) { this.lab[id] = { ...this.preset(id), ...changes }; localStorage.setItem(LAB_STORAGE_KEY, JSON.stringify(this.lab)); return this.preset(id); }
-  resetPreset(id) { delete this.lab[id]; localStorage.setItem(LAB_STORAGE_KEY, JSON.stringify(this.lab)); return this.preset(id); }
-  setMix(name, value) { if (!(name in MIX_DEFAULTS)) return; this.mix[name] = Math.max(0, Math.min(2, Number(value))); this.lab.__mix = this.mix; localStorage.setItem(LAB_STORAGE_KEY, JSON.stringify(this.lab)); this.applyGains(); }
+  savePreset(id, changes) { this.lab[id] = { ...this.preset(id), ...changes }; writePreference(LAB_STORAGE_KEY, JSON.stringify(this.lab)); return this.preset(id); }
+  resetPreset(id) { delete this.lab[id]; writePreference(LAB_STORAGE_KEY, JSON.stringify(this.lab)); return this.preset(id); }
+  setMix(name, value) { if (!(name in MIX_DEFAULTS)) return; this.mix[name] = Math.max(0, Math.min(2, Number(value))); this.lab.__mix = this.mix; writePreference(LAB_STORAGE_KEY, JSON.stringify(this.lab)); this.applyGains(); }
   exportPresets() { return JSON.stringify(this.lab, null, 2); }
-  importPresets(source) { const parsed = JSON.parse(source); if (!parsed || Array.isArray(parsed) || typeof parsed !== "object") throw new Error("Configuración inválida"); this.lab = parsed; this.mix = { ...MIX_DEFAULTS, ...(this.lab.__mix || {}) }; localStorage.setItem(LAB_STORAGE_KEY, JSON.stringify(this.lab)); this.applyGains(); }
+  importPresets(source) { const parsed = JSON.parse(source); if (!parsed || Array.isArray(parsed) || typeof parsed !== "object") throw new Error("Configuración inválida"); this.lab = parsed; this.mix = { ...MIX_DEFAULTS, ...(this.lab.__mix || {}) }; writePreference(LAB_STORAGE_KEY, JSON.stringify(this.lab)); this.applyGains(); }
   onEvent(listener) { this.listeners.add(listener); return () => this.listeners.delete(listener); }
   emitEvent(id) { const event = { id, at: new Date().toLocaleTimeString(), activeSounds: this.activeSounds }; this.listeners.forEach((listener) => listener(event)); }
   async unlock() {
@@ -56,7 +58,7 @@ export class GameAudio {
     return true;
   }
   applyGains() { if (!this.master) return; this.master.gain.value = this.settings.muted ? 0 : this.settings.volume * this.mix.master; this.music.gain.value = this.settings.music * this.mix.music; this.sfx.gain.value = this.mix.sfx; if (this.ambience?.gain) this.ambience.gain.gain.value = .022 * this.mix.ambience; }
-  eventMix(eventId, group) { const catalogGroup = eventId ? AUDIO_CATALOG.find((event) => event.id === eventId)?.group : null; const key = group || ({ PLAYER: "player", ASTEROIDES: "asteroids", DRONES: "drones", BOSS: "boss", INTERFAZ: "ui" }[catalogGroup] || "sfx"); return this.mix[key] ?? 1; }
+  eventMix(eventId, group) { const catalogGroup = eventId ? AUDIO_CATALOG.find((event) => event.id === eventId)?.group : null; const key = group || ({ PLAYER: "player", ASTEROIDES: "asteroids", DRONES: "drones", BOSS: "boss", INTERFAZ: "ui" }[catalogGroup] || "sfx"); return key === "music" ? 1 : this.mix[key] ?? 1; }
   setMuted(muted) { this.settings.muted = muted; if (muted) { this.stopEngine(); this.stopAmbience(); } else if (!["idle", "paused", "victory", "gameover"].includes(this.musicState)) this.startAmbience(); this.persist(); this.applyGains(); }
   setVolume(volume) { this.settings.volume = Number(volume); this.persist(); this.applyGains(); }
   setMusicVolume(volume) { this.settings.music = Math.max(0, Math.min(.7, Number(volume))); this.persist(); this.applyGains(); }
@@ -144,11 +146,23 @@ export class GameAudio {
     if (["idle", "paused", "victory", "gameover"].includes(state)) { this.stopAmbience(); return; }
     this.startAmbience();
     if (state === "boss") { this.bossPhase = 0; this.startBossSequence(); return; }
-    const notes = state === "high" ? [110, 147, 165, 147] : state === "medium" ? [98, 131, 147, 131] : [82, 110, 123, 110];
-    const interval = state === "high" ? 390 : 520; this.musicStep = 0;
-    const tick = () => { this.tone(notes[this.musicStep++ % notes.length], .18, { type: "triangle", volume: .075, bus: this.music }); };
-    tick(); this.musicTimer = window.setInterval(tick, interval);
+    this.musicStep = 0;
+    this.waveMusicStep();
+    this.musicTimer = window.setInterval(() => this.waveMusicStep(), state === "high" ? 200 : state === "medium" ? 230 : 260);
   }
+  waveMusicStep() {
+    if (!["low", "medium", "high"].includes(this.musicState)) return;
+    // Original orbital motif: a midrange lead remains audible on small speakers.
+    const step = this.musicStep++ % 16;
+    const lead = [330, 0, 392, 440, 494, 440, 392, 0, 294, 0, 330, 392, 440, 392, 330, 294];
+    const bass = [165, 131, 147, 110][Math.floor(step / 4)];
+    if (step % 2 === 0) this.tone(bass, .23, { type: "triangle", volume: .10, bus: this.music, group: "music" });
+    if (lead[step]) this.tone(lead[step], .21, { type: "square", volume: .055, bus: this.music, group: "music" });
+    if (this.musicState !== "low" && step % 2 === 1) this.tone(bass * 4, .09, { type: "triangle", volume: .045, bus: this.music, group: "music" });
+    if (step % 4 === 0) this.tone(100, .09, { type: "sine", volume: .10, slide: -48, bus: this.music, group: "music" });
+    if (this.musicState === "high" && step % 4 === 2) this.noise(.035, .022, this.music);
+  }
+
   pause() { this.stopEngine(); this.setMusicState("paused"); }
   resumeForWave(wave, boss = false) { this.setMusicState(boss ? "boss" : wave >= 3 ? "high" : wave === 2 ? "medium" : "low"); }
   playEvent(id) {

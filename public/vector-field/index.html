@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#020711" />
-    <meta name="description" content="AVX Vector Field: arcade espacial inspirado en Asteroids." />
-    <title>AVX Vector Field</title>
+    <meta name="description" content="Alvaroids: juego arcade espacial de acción y supervivencia." />
+    <title>Alvaroids</title>
     <link rel="stylesheet" href="styles/variables.css" />
     <link rel="stylesheet" href="styles/base.css" />
     <link rel="stylesheet" href="styles/game.css" />
@@ -15,7 +15,7 @@
       <canvas id="game-canvas" class="game__canvas" aria-label="Campo de juego. En teclado usa flechas o WASD y espacio. En táctil, usa el mando izquierdo para orientar y los botones derechos para propulsar y disparar."></canvas>
 
       <header id="game-hud" class="hud" aria-label="Estado de partida" aria-hidden="true">
-        <div class="hud__brand"><span>AVX</span> VECTOR FIELD</div>
+        <div class="hud__brand">ALVAROIDS <span>AVX</span></div>
         <div class="hud__metrics">
           <div class="hud__metric"><span class="hud__label">DIFICULTAD</span><output id="difficulty-status">NORMAL</output></div>
           <div class="hud__metric"><span class="hud__label">TIEMPO</span><output id="mission-time">00:00</output></div>
@@ -30,8 +30,8 @@
       </header>
 
       <section id="start-screen" class="screen" aria-labelledby="game-title">
-        <p class="screen__eyebrow">SECTOR 07 // DEFENSA VECTORIAL</p>
-        <h1 id="game-title">AVX<br /><span>VECTOR FIELD</span></h1>
+        <p class="screen__eyebrow">SECTOR 07 // DEFENSA ORBITAL</p>
+        <h1 id="game-title">ALVAROIDS<br /><span>AVX</span></h1>
         <p class="screen__lede">ELIGE LA DIFICULTAD DE LA MISIÓN</p>
         <div class="menu-actions mission-picker" aria-label="Selecciona la dificultad de la misión">
           <button class="button button--quiet mission-option" data-start-difficulty="easy" type="button" aria-pressed="false"><span class="button__signal">01</span><span class="mission-option__copy"><strong>SOY UN NOVATO</strong><small>FÁCIL</small></span><span class="mission-option__balance" aria-hidden="true"></span></button>

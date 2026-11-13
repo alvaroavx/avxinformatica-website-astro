@@ -1,0 +1,262 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { juegos } from '../../data/site';
+
+// Dirección: cada juego es una pantalla encendida dentro de un marco AVX apagado.
+// Cian = marco (marca). Verde = Alvaroids. Ámbar = Beimings. Nunca mezclados en un mismo borde.
+---
+<Layout title={juegos.meta.title} description={juegos.meta.description}>
+  <Header />
+  <main id="contenido" tabindex="-1">
+    <section class="intro" aria-labelledby="juegos-titulo">
+      <div class="shell">
+        <a class="back" href="/"><span aria-hidden="true">←</span> {juegos.back}</a>
+        <p class="eyebrow reveal"><span aria-hidden="true">LAB //</span> {juegos.eyebrow}</p>
+        <h1 class="title reveal" id="juegos-titulo" style="--d: 60ms">{juegos.title}</h1>
+        <p class="lead reveal" style="--d: 120ms">{juegos.lead}</p>
+      </div>
+    </section>
+
+    <section class="games" aria-label="Juegos">
+      <div class="shell grid">
+        {juegos.items.map((g, i) => (
+          <article class={`game game--${g.id} reveal`} style={`--d: ${180 + i * 80}ms`} aria-labelledby={`${g.id}-nombre`}>
+            <div class="game-inner">
+              <div class="screen">
+                <canvas data-preview={g.id} width="640" height="400" aria-hidden="true"></canvas>
+              </div>
+              <div class="body">
+                <p class="genre">{g.genre}</p>
+                <h2 class="name" id={`${g.id}-nombre`}>{g.name}</h2>
+                <p class="line">{g.line}</p>
+                <ul class="facts" aria-label="Características">
+                  {g.facts.map((f) => <li>{f}</li>)}
+                </ul>
+                <dl class="controls">
+                  <div class="ctl ctl--keys"><dt>Teclado</dt><dd>{g.keys}</dd></div>
+                  <div class="ctl ctl--touch"><dt>Táctil</dt><dd>{g.touch}</dd></div>
+                </dl>
+                <a class="play" href={g.href}>{g.cta} <span class="arrow" aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="shell note">{juegos.note}</p>
+    </section>
+
+    <section class="stack" aria-labelledby="stack-titulo">
+      <div class="shell">
+        <h2 class="stack-title" id="stack-titulo"><span aria-hidden="true">// </span>{juegos.stackTitle}</h2>
+        <ul class="stack-grid">
+          {juegos.stack.map((s, i) => (
+            <li>
+              <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .intro { padding-block: calc(4.5rem + clamp(3rem, 8vw, 5.5rem)) clamp(2.5rem, 5vw, 3.5rem); }
+  .intro .shell { display: grid; gap: 1.25rem; justify-items: start; }
+  .back {
+    font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--text-2); padding-block: 0.6rem; margin-bottom: 0.5rem; transition: color 0.2s;
+  }
+  .back:hover { color: var(--accent); }
+  .title { font-weight: 800; font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1.02; letter-spacing: -0.015em; max-width: 18ch; }
+
+  /* Tarjetas: un solo enlace (el CTA) estirado sobre toda la tarjeta */
+  .grid { display: grid; gap: 1.5rem; grid-template-columns: 1fr; }
+  @media (min-width: 820px) { .grid { grid-template-columns: 1fr 1fr; } }
+
+  .game {
+    --c: #00ff88; --c-rgb: 0, 255, 136; --c-bg: #020b18; --c-text: #7b9ea8;
+    position: relative; padding: 1px; clip-path: var(--clip);
+    background: rgba(var(--c-rgb), 0.4); transition: background 0.25s;
+  }
+  .game--beimings { --c: #ffcf6e; --c-rgb: 255, 207, 110; --c-bg: #0c1827; --c-text: #a9b4b0; }
+  .game:hover, .game:focus-within { background: var(--c); }
+
+  .game-inner {
+    display: flex; flex-direction: column; height: 100%;
+    clip-path: var(--clip); background: var(--c-bg);
+    transition: box-shadow 0.25s;
+  }
+  .game:hover .game-inner, .game:focus-within .game-inner { box-shadow: inset 0 0 48px rgba(var(--c-rgb), 0.08); }
+
+  .screen { position: relative; aspect-ratio: 16 / 10; border-bottom: 1px solid rgba(var(--c-rgb), 0.25); overflow: hidden; }
+  .screen canvas { display: block; width: 100%; height: 100%; }
+  .game--alvaroids .screen::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgba(0, 255, 136, 0.04) 0 1px, transparent 1px 4px);
+  }
+
+  .body { display: flex; flex-direction: column; gap: 0.85rem; padding: clamp(1.5rem, 3vw, 2.25rem); flex: 1; }
+  .genre { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--c); }
+  .name {
+    font-family: var(--mono); font-weight: 400; font-size: clamp(1.6rem, 3vw, 2.2rem);
+    letter-spacing: 0.04em; text-transform: uppercase; color: #eef4f2;
+    text-shadow: 0 0 18px rgba(var(--c-rgb), 0.3);
+  }
+  .line { color: var(--c-text); font-size: 1rem; line-height: 1.5; }
+  .facts { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; }
+  .facts li { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: #dfe8e6; }
+  .facts li::before { content: "▪ "; color: var(--c); }
+
+  .controls { display: grid; gap: 0.5rem; margin: 0.25rem 0 0; padding-top: 0.9rem; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+  .ctl { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.75rem; font-size: 0.88rem; line-height: 1.45; }
+  .ctl dt { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--c-text); padding-top: 0.15rem; }
+  .ctl dd { margin: 0; color: #cfd8d6; }
+  /* En pantallas táctiles, los controles táctiles primero */
+  @media (pointer: coarse) { .ctl--touch { order: -1; } }
+
+  .play {
+    margin-top: auto; padding-top: 0.75rem; align-self: flex-start;
+    font-family: var(--mono); font-size: 0.82rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--c); min-height: 44px; display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .play::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+  .play .arrow { transition: transform 0.2s var(--ease); }
+  .game:hover .play { text-shadow: 0 0 12px rgba(var(--c-rgb), 0.6); }
+  .game:hover .play .arrow { transform: translateX(4px); }
+  .play:focus-visible { outline: none; }
+  .game:has(.play:focus-visible) .game-inner { outline: 2px solid var(--c); outline-offset: -6px; }
+
+  .note { margin-top: 1rem; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-2); }
+
+  .stack { padding-block: clamp(4rem, 9vw, 6.5rem) var(--section); }
+  .stack-title { font-family: var(--mono); font-weight: 400; font-size: 0.8rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); margin-bottom: 2rem; }
+  .stack-grid { display: grid; gap: 1.5rem 2.5rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); border-top: 1px solid var(--line); padding-top: 2rem; }
+  .stack-grid .num { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.18em; color: var(--accent); }
+  .stack-grid h3 { font-weight: 600; font-size: 1.1rem; margin: 0.6rem 0 0.4rem; }
+  .stack-grid p { color: var(--text-2); font-size: 0.95rem; line-height: 1.5; }
+</style>
+
+<script>
+  // Revelado al entrar en pantalla (igual que el home)
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
+    items.forEach((el) => io.observe(el));
+  } else {
+    items.forEach((el) => el.classList.add('is-in'));
+  }
+
+  // Visores: miniaturas vivas dibujadas en canvas, solo mientras se ven.
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  type Draw = (c: CanvasRenderingContext2D, t: number) => void;
+
+  // Alvaroids: rocas vectoriales que derivan y una nave que gira y dispara.
+  const rocks = Array.from({ length: 6 }, (_, i) => {
+    const n = 9, r = 26 + (i % 3) * 16;
+    return {
+      x: (i * 137) % 640, y: (i * 91 + 40) % 400, r,
+      vx: ((i % 2) ? 1 : -1) * (8 + i * 3), vy: ((i % 3) - 1) * 9 + 4, a: i, va: (i % 2 ? 0.25 : -0.2),
+      pts: Array.from({ length: n }, (_, k) => 0.72 + ((k * 7 + i * 3) % 5) * 0.07),
+    };
+  });
+  const alvaroids: Draw = (c, t) => {
+    const s = t / 1000;
+    c.fillStyle = '#020b18'; c.fillRect(0, 0, 640, 400);
+    c.fillStyle = 'rgba(160, 255, 210, 0.5)';
+    for (let i = 0; i < 40; i++) c.fillRect((i * 97) % 640, (i * 53) % 400, 1.5, 1.5);
+    c.lineWidth = 1.5; c.strokeStyle = '#00ff88'; c.shadowColor = '#00ff88'; c.shadowBlur = 6;
+    for (const r of rocks) {
+      const x = ((r.x + r.vx * s) % 720 + 720) % 720 - 40, y = ((r.y + r.vy * s) % 480 + 480) % 480 - 40, a = r.a + r.va * s;
+      c.beginPath();
+      r.pts.forEach((m, k) => {
+        const ang = a + (k / r.pts.length) * Math.PI * 2;
+        const px = x + Math.cos(ang) * r.r * m, py = y + Math.sin(ang) * r.r * m;
+        k ? c.lineTo(px, py) : c.moveTo(px, py);
+      });
+      c.closePath(); c.stroke();
+    }
+    // nave
+    const ang = -Math.PI / 2 + Math.sin(s * 0.7) * 1.2;
+    const cx = 320, cy = 210;
+    c.save(); c.translate(cx, cy); c.rotate(ang);
+    c.strokeStyle = '#d6ffe9'; c.shadowColor = '#00ff88'; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(18, 0); c.lineTo(-12, -11); c.lineTo(-7, 0); c.lineTo(-12, 11); c.closePath(); c.stroke();
+    if (Math.floor(s * 6) % 2) { c.strokeStyle = '#ffcf6e'; c.beginPath(); c.moveTo(-9, -4); c.lineTo(-18, 0); c.lineTo(-9, 4); c.stroke(); }
+    c.restore();
+    // disparos
+    c.fillStyle = '#d6ffe9';
+    for (let k = 0; k < 3; k++) {
+      const d = ((s * 260 + k * 90) % 270) + 24;
+      c.fillRect(cx + Math.cos(ang) * d - 1.5, cy + Math.sin(ang) * d - 1.5, 3, 3);
+    }
+    c.shadowBlur = 0;
+  };
+
+  // Beimings: la colonia sale de la compuerta, camina sobre la isla y llega a la salida.
+  const P = 4; // tamaño de pixel
+  const beimings: Draw = (c, t) => {
+    const s = t / 1000;
+    const g = c.createLinearGradient(0, 0, 0, 400);
+    g.addColorStop(0, '#0c1827'); g.addColorStop(1, '#0c181b');
+    c.fillStyle = g; c.fillRect(0, 0, 640, 400);
+    for (let i = 0; i < 34; i++) { c.fillStyle = i % 9 === 0 ? '#83b5b2' : '#314c5a'; c.fillRect((i * 113) % 640, (i * 37) % 220, 2, 2); }
+    c.fillStyle = '#192c38'; c.beginPath(); c.arc(530, 80, 31, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#0e1c2b'; c.beginPath(); c.arc(520, 72, 29, 0, Math.PI * 2); c.fill();
+    // terreno
+    const top = 270;
+    c.fillStyle = '#8ca49a'; c.fillRect(40, top, 560, 14);
+    c.fillStyle = '#ba8f58'; c.fillRect(40, top + 14, 560, 70);
+    c.fillStyle = '#86c9a5'; c.fillRect(40, top, 560, 3);
+    c.fillStyle = '#7a5d3a';
+    for (let x = 48; x < 600; x += 22) c.fillRect(x, top + 24 + (x % 3) * 12, 8, 4);
+    // compuerta de entrada (ámbar)
+    c.fillStyle = '#35565b'; c.fillRect(70, 150, 60, 26);
+    c.fillStyle = '#ffcf6e'; c.fillRect(67, 146, 66, 5);
+    c.fillStyle = '#1c303b'; c.fillRect(80, 156, 40, 16);
+    // salida
+    c.fillStyle = '#e78a5c'; c.fillRect(528, top - 46, 4, 46); c.fillRect(568, top - 46, 4, 46); c.fillRect(528, top - 50, 44, 6);
+    c.fillStyle = 'rgba(255, 207, 110, 0.25)'; c.fillRect(532, top - 44, 36, 44);
+    // colonia
+    const span = 430, speed = 26;
+    for (let i = 0; i < 6; i++) {
+      const life = s * speed - i * 62;
+      if (life < 0) continue;
+      const fall = Math.min(life, 90);
+      const walk = Math.max(0, life - 90) % span;
+      const x = 100 + walk, y = fall < 90 ? 176 + fall * 1.04 : top;
+      const step = Math.floor(life / 6) % 2;
+      // cuerpo: pelo, piel, ropa
+      c.fillStyle = '#ffcf6e'; c.fillRect(x - P, y - 7 * P, 2 * P, P);
+      c.fillStyle = '#f6d4b4'; c.fillRect(x - P, y - 6 * P, 2 * P, 2 * P);
+      c.fillStyle = '#e78a5c'; c.fillRect(x - P, y - 4 * P, 2 * P, 2 * P);
+      c.fillStyle = '#f6d4b4';
+      if (fall < 90) { c.fillRect(x - 2 * P, y - 7 * P, P, P); c.fillRect(x + P, y - 7 * P, P, P); }
+      else { c.fillRect(x - P + step * P, y - 2 * P, P, 2 * P); c.fillRect(x - step * P, y - 2 * P, P, 2 * P); }
+    }
+  };
+
+  const draws: Record<string, Draw> = { alvaroids, beimings };
+  document.querySelectorAll<HTMLCanvasElement>('canvas[data-preview]').forEach((cv) => {
+    const c = cv.getContext('2d'); const draw = draws[cv.dataset.preview ?? ''];
+    if (!c || !draw) return;
+    c.imageSmoothingEnabled = false;
+    let raf = 0, inView = false; const t0 = performance.now();
+    const running = () => inView && !document.hidden && !reduce.matches;
+    const frame = (now: number) => { draw(c, now - t0); if (running()) raf = requestAnimationFrame(frame); };
+    const sync = () => { cancelAnimationFrame(raf); if (running()) raf = requestAnimationFrame(frame); else draw(c, 9000); };
+    draw(c, 9000);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => { inView = e.isIntersecting; sync(); }).observe(cv);
+    }
+    reduce.addEventListener?.('change', sync);
+    document.addEventListener('visibilitychange', sync);
+  });
+</script>

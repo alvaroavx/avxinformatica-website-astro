@@ -1,5 +1,5 @@
 // Contenido del sitio. Cambiar la oferta = editar este archivo, no los componentes.
-// Fuente: mesa BPO 2026-10-12 (docs/02-negocio-y-web-corporativa.md en la raíz de proyectos AVX).
+// Fuente: mesa BPO 2026-10-12 (../avx-docs/02-negocio-y-web-corporativa.md).
 
 export const site = {
   name: 'AVX Informática',
@@ -22,10 +22,10 @@ const mailBody = [
 export const mailto = `mailto:${site.email}?subject=${encodeURIComponent('Quiero un sitio con AVX')}&body=${encodeURIComponent(mailBody + '\n')}`;
 
 export const nav = [
-  { href: '#servicio', label: 'Servicio' },
-  { href: '#trabajos', label: 'Trabajos' },
-  { href: '#proceso', label: 'Proceso' },
-  { href: '#capacidad', label: 'Capacidad' },
+  { href: '/#servicio', label: 'Servicio' },
+  { href: '/#trabajos', label: 'Trabajos' },
+  { href: '/#proceso', label: 'Proceso' },
+  { href: '/#capacidad', label: 'Capacidad' },
 ];
 
 export const hero = {
@@ -121,7 +121,52 @@ export const contacto = {
 
 export const lab = {
   title: 'También jugamos.',
-  lead: 'Un experimento de física e interacción, hecho por curiosidad.',
+  lead: 'Dos juegos hechos solo con el navegador: sin instalar, sin plugins.',
   cta: 'Entrar al laboratorio',
-  href: '/vector-field/index.html', // funciona en dev y en hosting estático
+  href: '/juegos/',
+  footer: 'Laboratorio: juegos',
+};
+
+// Portal /juegos/. Solo afirmaciones verificadas en el código de cada juego.
+export const juegos = {
+  meta: {
+    title: 'Juegos web — AVX Informática',
+    description: 'Alvaroids y Beimings: dos juegos hechos por AVX que corren directo en el navegador, sin instalar nada.',
+  },
+  eyebrow: 'Laboratorio',
+  title: 'Juegos hechos solo con el navegador.',
+  lead: 'Sin instalar, sin plugins, sin servicios externos. Mismo oficio que nuestros sitios: código propio, liviano y bajo control.',
+  back: 'Volver a AVX',
+  items: [
+    {
+      id: 'alvaroids',
+      name: 'Alvaroids',
+      genre: 'Arcade de una pantalla',
+      line: 'Gira, impulsa y dispara entre rocas que se fragmentan. Tres dificultades, oleadas y mejoras.',
+      facts: ['3 dificultades', 'Oleadas y jefes', '4 temas de color'],
+      keys: 'Flechas o A/D giran · W propulsa · Espacio dispara · Esc pausa',
+      touch: 'Mando de rumbo + botones Propulsar y Disparar',
+      cta: 'Jugar Alvaroids',
+      href: '/vector-field/',
+    },
+    {
+      id: 'beimings',
+      name: 'Beimings',
+      genre: 'Puzzle de rescate',
+      line: 'Una colonia camina sin mirar. Asigna habilidades a tiempo y llévala a la salida.',
+      facts: ['10 etapas', '8 habilidades', 'Música original'],
+      keys: '1–8 eligen habilidad · ←/→ eligen · Enter asigna · P pausa',
+      touch: 'Toca para asignar · desliza para mover la vista',
+      cta: 'Jugar Beimings',
+      href: '/beimings/',
+    },
+  ],
+  stackTitle: 'Cómo está hecho',
+  stack: [
+    { title: 'Canvas 2D', text: 'Cada cuadro se dibuja en el navegador, con módulos de JavaScript nativos.' },
+    { title: 'Audio sintetizado', text: 'Efectos y música generados con Web Audio. Ni un archivo de sonido.' },
+    { title: 'Sin dependencias', text: 'Sin frameworks, sin fuentes remotas, sin llamadas a terceros.' },
+    { title: 'Sin cuentas', text: 'Tu récord queda en tu navegador. No hay registro ni analítica.' },
+  ],
+  note: 'El sonido se activa al empezar a jugar.',
 };

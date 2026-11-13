@@ -17,14 +17,14 @@ const year = new Date().getFullYear();
     <nav aria-label="Pie de página">
       <ul class="foot-links">
         {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
-        <li><a href={lab.href}>Laboratorio: Vector Field</a></li>
+        <li><a href={lab.href}>{lab.footer}</a></li>
         <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
       </ul>
     </nav>
   </div>
   <div class="shell meta">
     <p>AVX Informática // {site.location} // {year}</p>
-    <a href="#inicio">Volver arriba ↑</a>
+    <a href="#top">Volver arriba ↑</a>
   </div>
 </footer>
 

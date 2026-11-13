@@ -4,7 +4,7 @@ import { nav } from '../data/site';
 ---
 <header class="site-header" data-header>
   <div class="shell bar">
-    <a class="brand" href="#inicio" aria-label="AVX Informática, inicio">
+    <a class="brand" href="/#inicio" aria-label="AVX Informática, inicio">
       <Star size={30} class="brand-star" />
       <span class="brand-word">AVX Informática</span>
     </a>
@@ -18,7 +18,7 @@ import { nav } from '../data/site';
       <ul>
         {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
       </ul>
-      <a class="btn btn--primary nav-cta" href="#contacto">Conversemos</a>
+      <a class="btn btn--primary nav-cta" href="/#contacto">Conversemos</a>
     </nav>
   </div>
 </header>
