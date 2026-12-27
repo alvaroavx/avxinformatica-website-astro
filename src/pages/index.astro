@@ -83,6 +83,15 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
     <section id="trabajos" class="section" aria-labelledby="trabajos-titulo">
       <div class="shell">
         <SectionHead id="trabajos" num="04" label="Trabajos" title={trabajos.title} lead={trabajos.lead} />
+        <a class="featured-work" href={trabajos.destacado.href}>
+          <div>
+            <p class="work-tag">{trabajos.destacado.tag}</p>
+            <h3>{trabajos.destacado.title}</h3>
+            <p>{trabajos.destacado.description}</p>
+            <span class="featured-link">{trabajos.destacado.cta} <span aria-hidden="true">→</span></span>
+          </div>
+          <div class="featured-art" aria-hidden="true"><span>AVX / 01</span><strong>Una plataforma.<br />Tres perfiles.</strong><span>SALUD · TECNOLOGÍA · EXPERIENCIA</span></div>
+        </a>
         <ol class="works">
           {trabajos.items.map((w, i) => (
             <li class="work reveal" style={`--d:${i * 60}ms`}>
@@ -235,6 +244,15 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
   .quote { margin-top: 2rem; font-weight: 700; font-size: clamp(1.3rem, 2.2vw, 1.65rem); line-height: 1.3; }
 
   /* Trabajos */
+  .featured-work { display:grid; grid-template-columns:1fr 1fr; gap:2rem; padding:clamp(1.5rem,4vw,3rem); margin-bottom:3rem; border:1px solid var(--line-strong); background:linear-gradient(130deg,rgba(125,233,255,.07),transparent 60%),var(--surface); transition:border-color .2s; }
+  .featured-work:hover { border-color:var(--accent); }
+  .featured-work h3 { font-size:clamp(2.3rem,4.5vw,4rem); line-height:1; letter-spacing:-.03em; margin:1rem 0; }
+  .featured-work p:not(.work-tag) { color:var(--text-2); max-width:42ch; }
+  .featured-link { display:inline-block; margin-top:2rem; color:var(--accent); font-weight:600; }
+  .featured-art { min-height:17rem; padding:1.5rem; border:1px solid rgba(125,233,255,.23); background:repeating-linear-gradient(0deg,transparent 0 37px,rgba(125,233,255,.06) 38px),linear-gradient(140deg,#17262d,#10161c); display:flex; flex-direction:column; justify-content:space-between; }
+  .featured-art span { font: .68rem var(--mono); letter-spacing:.13em; color:var(--accent); }
+  .featured-art strong { font-size:clamp(1.8rem,3vw,3rem); line-height:1.05; }
+  @media(max-width:760px) { .featured-work { grid-template-columns:1fr; } .featured-art { min-height:12rem; } }
   .works { border-top: 1px solid var(--line-strong); }
   .work {
     display: grid; grid-template-columns: 1fr; gap: 0.5rem 1rem; align-items: baseline;

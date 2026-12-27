@@ -75,8 +75,9 @@ export const propiedad = {
 // Mientras no esté, poner `mostrarNombres: false` antes de publicar (se usa `anon`).
 export const trabajos = {
   mostrarNombres: true,
-  title: 'Trabajos recientes.',
-  lead: 'Hechos por AVX.',
+  title: 'Trabajo que habla por nosotros.',
+  lead: 'Sitios y sistemas construidos para resolver necesidades reales.',
+  destacado: { tag: 'Caso destacado · Salud · 2026', title: 'Alto Tabancura', description: 'Modernización de un portal de certificados de vacunación: una plataforma en uso, renovada desde su base hasta cada pantalla.', cta: 'Ver el caso', href: '/trabajos/alto-tabancura/' },
   items: [
     { tag: 'Sitio de barrio · Rengo', name: 'Barrio Bisquertt', anon: 'Sitio de barrio', text: 'Comercios, noticias, eventos y patrimonio de un barrio, en un solo lugar.' },
     { tag: 'Sitio institucional', name: 'WMD Consultores', anon: 'Estudio profesional', text: 'Áreas, equipo y contacto, con estructura clara.' },
@@ -169,4 +170,39 @@ export const juegos = {
     { title: 'Sin cuentas', text: 'Tu récord queda en tu navegador. No hay registro ni analítica.' },
   ],
   note: 'El sonido se activa al empezar a jugar.',
+};
+
+// Caso en revisión local. Publicar solo con autorización del cliente y capturas revisadas.
+export const casoAlto = {
+  meta: { title: 'Alto Tabancura — Caso de estudio | AVX Informática', description: 'Modernización del portal de certificados de vacunación de Alto Tabancura: tecnología, experiencia y continuidad.' },
+  eyebrow: 'Caso de estudio / Salud / 2026',
+  title: 'Una plataforma en uso, preparada para seguir.',
+  lead: 'Modernizamos el portal de certificados de vacunación de Alto Tabancura: desde su base tecnológica hasta la experiencia de quienes lo usan cada día.',
+  client: 'Procedimientos Clínicos Alto Tabancura',
+  period: 'Octubre — diciembre 2026',
+  introTitle: 'Tres perfiles. Un trabajo compartido.',
+  intro: 'Estudiantes consultan y descargan sus certificados; docentes revisan los registros de su universidad; y el equipo de la clínica administra la información. Un sistema cotidiano que necesitaba evolucionar.',
+  challengeTitle: 'Actualizar sin partir de cero.',
+  challenge: 'El desafío fue modernizar una aplicación con años de servicio, respetando sus funciones y reglas de trabajo. La solución debía renovar la tecnología y hacer más clara la experiencia para cada perfil.',
+  solutionTitle: 'Ingeniería detrás de cada pantalla.',
+  solutions: [
+    { title: 'Una base renovada', text: 'Actualizamos el framework y su compatibilidad con PHP 8.5, manteniendo las funciones del portal.' },
+    { title: 'Experiencia para cada perfil', text: 'Rediseñamos las vistas de estudiantes, docentes y administración para computadores y teléfonos.' },
+    { title: 'Trabajo administrativo más claro', text: 'Fichas, filtros, orden de columnas y un recorrido guiado facilitan el uso cotidiano.' },
+    { title: 'Rendimiento y calidad', text: 'Optimizamos consultas de base de datos y preparamos pruebas automáticas, un laboratorio y documentación de mantenimiento.' },
+  ],
+  resultsTitle: 'Una mejora que se puede medir.',
+  resultsIntro: 'Trabajamos sobre las consultas de las pantallas más utilizadas. Estas mediciones corresponden al laboratorio y no representan tiempos de producción.',
+  measurements: [ { action: 'Abrir administración', before: '25,7 s', after: '0,5 s' }, { action: 'Ver alumnos', before: '7,9 s', after: '0,6 s' }, { action: 'Buscar por RUT', before: '6,4 s', after: '0,4 s' } ],
+  measurementsNote: 'Mediciones de laboratorio, en un mismo equipo y con una copia de la base. Una medición por caso.',
+  galleryTitle: 'El trabajo, en pantalla.',
+  galleryLead: 'Una mirada a la experiencia de cada perfil.',
+  gallery: [ 'Administración en escritorio y acceso en teléfono', 'La misma pantalla: antes y después', 'Vista del estudiante en teléfono', 'Vista docente con filtros', 'Ficha de estudiante en administración', 'Recorrido guiado de administración' ],
+  stackTitle: 'Tecnologías y herramientas',
+  stack: ['PHP 8.5', 'SQL Server', 'JavaScript', 'Docker', 'Playwright'],
+  ctaTitle: '¿Tu sistema necesita una nueva etapa?',
+  ctaText: 'Conversemos sobre cómo modernizar una plataforma que ya es parte de tu trabajo.',
+  cta: 'Conversemos',
+  contact: `mailto:${site.email}?subject=${encodeURIComponent('Quiero modernizar mi sistema')}`,
+  back: 'Volver a trabajos',
 };

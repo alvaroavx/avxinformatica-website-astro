@@ -1,0 +1,45 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import { casoAlto as c } from '../../../data/site';
+---
+<Layout title={c.meta.title} description={c.meta.description}>
+  <Header />
+  <main id="contenido" tabindex="-1">
+    <article>
+      <header class="case-hero shell">
+        <a class="back" href="/#trabajos">← {c.back}</a>
+        <p class="eyebrow">{c.eyebrow}</p>
+        <h1>{c.title}</h1>
+        <p class="case-lead">{c.lead}</p>
+        <div class="facts"><p><span>Cliente</span>{c.client}</p><p><span>Período</span>{c.period}</p><p><span>Trabajo</span>Modernización integral</p></div>
+      </header>
+      <section class="case-section shell split"><div><p class="eyebrow">01 / Contexto</p><h2>{c.introTitle}</h2></div><p>{c.intro}</p></section>
+      <section class="case-section shell split"><div><p class="eyebrow">02 / Desafío</p><h2>{c.challengeTitle}</h2></div><p>{c.challenge}</p></section>
+      <section class="case-section shell"><p class="eyebrow">03 / Solución</p><h2>{c.solutionTitle}</h2><div class="solution-grid">{c.solutions.map((item, i) => <div><span class="number">0{i + 1}</span><h3>{item.title}</h3><p>{item.text}</p></div>)}</div></section>
+      <section class="case-section shell"><p class="eyebrow">04 / Resultados</p><h2>{c.resultsTitle}</h2><p class="intro">{c.resultsIntro}</p><div class="table-wrap"><table><thead><tr><th scope="col">Acción</th><th scope="col">Antes</th><th scope="col">Después</th></tr></thead><tbody>{c.measurements.map(row => <tr><th scope="row">{row.action}</th><td>{row.before}</td><td>{row.after}</td></tr>)}</tbody></table></div><p class="note">{c.measurementsNote}</p></section>
+      <section class="case-section shell"><p class="eyebrow">05 / Galería</p><h2>{c.galleryTitle}</h2><p class="intro">{c.galleryLead}</p><div class="gallery">{c.gallery.map((label, i) => <figure class:list={[{wide: i === 0}]}><div class="placeholder"><span>0{i + 1} / CAPTURA PENDIENTE</span><strong>{label}</strong></div><figcaption>{label}</figcaption></figure>)}</div></section>
+      <section class="case-section shell"><p class="eyebrow">06 / Tecnología</p><h2>{c.stackTitle}</h2><ul class="tags">{c.stack.map(tag => <li>{tag}</li>)}</ul></section>
+      <section class="case-section shell"><div class="case-cta"><h2>{c.ctaTitle}</h2><p>{c.ctaText}</p><a class="btn btn--primary" href={c.contact}>{c.cta} <span aria-hidden="true">→</span></a></div></section>
+    </article>
+  </main>
+  <Footer />
+</Layout>
+<style>
+  .case-hero { padding-top:clamp(8rem,14vw,12rem); padding-bottom:5rem; display:grid; gap:1.5rem; }
+  .back { color:var(--text-2); font-size:.9rem; justify-self:start; } .back:hover { color:var(--accent); }
+  h1 { max-width:17ch; font-size:clamp(3rem,7vw,6rem); line-height:.98; letter-spacing:-.04em; }
+  .case-lead { max-width:55ch; color:var(--text-2); font-size:clamp(1.1rem,2vw,1.4rem); }
+  .facts { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; border-top:1px solid var(--line-strong); margin-top:2rem; padding-top:1.5rem; }
+  .facts p { font-weight:600; } .facts span { display:block; color:var(--text-2); font: .7rem var(--mono); letter-spacing:.15em; text-transform:uppercase; margin-bottom:.5rem; }
+  .case-section { padding-block:clamp(3rem,7vw,6rem); border-top:1px solid var(--line); }
+  .case-section h2 { font-size:clamp(2rem,4vw,3.7rem); line-height:1.05; letter-spacing:-.03em; max-width:19ch; margin-top:1rem; }
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:start; } .split > p, .intro { color:var(--text-2); font-size:1.12rem; max-width:55ch; }
+  .intro { margin-top:1.5rem; }
+  .solution-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; margin-top:3rem; } .solution-grid > div { border-top:1px solid var(--line-strong); padding-top:1rem; } .number { color:var(--accent); font: .75rem var(--mono); } .solution-grid h3 { font-size:1.2rem; line-height:1.2; margin:1.5rem 0 .75rem; } .solution-grid p { color:var(--text-2); font-size:.95rem; }
+  .table-wrap { overflow-x:auto; margin-top:2rem; } table { width:100%; border-collapse:collapse; text-align:left; } th,td { padding:1.1rem 1rem; border-bottom:1px solid var(--line); } thead th { color:var(--text-2); font: .7rem var(--mono); text-transform:uppercase; letter-spacing:.12em; } tbody th { font-weight:600; } td:last-child { color:var(--accent); font-weight:700; } .note { color:var(--text-2); font-size:.9rem; margin-top:1rem; }
+  .gallery { display:grid; grid-template-columns:repeat(2,1fr); gap:1.5rem; margin-top:2.5rem; } figure { margin:0; min-width:0; } .wide { grid-column:1/-1; } .placeholder { aspect-ratio:16/10; padding:1.5rem; display:flex; flex-direction:column; justify-content:space-between; background:repeating-linear-gradient(0deg,transparent 0 39px,rgba(125,233,255,.05) 40px),var(--surface); border:1px dashed var(--line-strong); } .wide .placeholder { aspect-ratio: 2.2/1; } .placeholder span { color:var(--accent); font: .68rem var(--mono); letter-spacing:.12em; } .placeholder strong { max-width:20ch; font-size:clamp(1.3rem,2.5vw,2.2rem); line-height:1.1; } figcaption { color:var(--text-2); font-size:.9rem; margin-top:.7rem; }
+  .tags { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:2rem; } .tags li { border:1px solid var(--line-strong); padding:.5rem .8rem; color:var(--text-2); font-size:.9rem; } .case-cta { padding:clamp(2rem,5vw,4rem); background:var(--surface); border:1px solid var(--line-strong); } .case-cta h2 { margin:0; } .case-cta p { margin:1.5rem 0 2rem; color:var(--text-2); }
+  @media(max-width:760px) { .facts { grid-template-columns:1fr; } .split { grid-template-columns:1fr; gap:1.5rem; } .solution-grid { grid-template-columns:repeat(2,1fr); } .gallery { grid-template-columns:1fr; } .wide { grid-column:auto; } .wide .placeholder { aspect-ratio:16/10; } th,td { padding:.8rem .5rem; } }
+</style>
