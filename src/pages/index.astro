@@ -90,7 +90,7 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
             <p>{trabajos.destacado.description}</p>
             <span class="featured-link">{trabajos.destacado.cta} <span aria-hidden="true">→</span></span>
           </div>
-          <div class="featured-art" aria-hidden="true"><span>AVX / 01</span><strong>Una plataforma.<br />Tres perfiles.</strong><span>SALUD · TECNOLOGÍA · EXPERIENCIA</span></div>
+          <div class="featured-art"><img src="/images/alto-tabancura/01-admin-escritorio.webp" alt="Portal de administración de Alto Tabancura con datos ficticios" width="1680" height="1050" loading="lazy" /></div>
         </a>
         <ol class="works">
           {trabajos.items.map((w, i) => (
@@ -249,7 +249,7 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
   .featured-work h3 { font-size:clamp(2.3rem,4.5vw,4rem); line-height:1; letter-spacing:-.03em; margin:1rem 0; }
   .featured-work p:not(.work-tag) { color:var(--text-2); max-width:42ch; }
   .featured-link { display:inline-block; margin-top:2rem; color:var(--accent); font-weight:600; }
-  .featured-art { min-height:17rem; padding:1.5rem; border:1px solid rgba(125,233,255,.23); background:repeating-linear-gradient(0deg,transparent 0 37px,rgba(125,233,255,.06) 38px),linear-gradient(140deg,#17262d,#10161c); display:flex; flex-direction:column; justify-content:space-between; }
+  .featured-art { align-self:center; border:1px solid rgba(125,233,255,.23); overflow:hidden; } .featured-art img { width:100%; height:auto; }
   .featured-art span { font: .68rem var(--mono); letter-spacing:.13em; color:var(--accent); }
   .featured-art strong { font-size:clamp(1.8rem,3vw,3rem); line-height:1.05; }
   @media(max-width:760px) { .featured-work { grid-template-columns:1fr; } .featured-art { min-height:12rem; } }
