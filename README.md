@@ -1,5 +1,7 @@
 # AVX Informática — sitio corporativo (Astro)
 
+[AVX Astro Standard 1.0 · arquitectura, pruebas y publicación](docs/ESTANDAR.md) es la guía vigente.
+
 Sitio corporativo de [avx.cl](https://avx.cl). Es una página única, estática y oscura que presenta la oferta de AVX: **sitios web administrados** para negocios, artistas y organizaciones. Incluye además el laboratorio **AVX Vector Field** en `/vector-field/`.
 
 Rediseño del 12-oct-2026 (dirección "Señal en la oscuridad"): logo y tipografía Metropolis heredados del sitio Angular 2022, el instrumental visual de Vector Field y la jerarquía editorial del prototipo `plan-c`. Detalle en [docs/23-rediseno-2026-10.md](docs/23-rediseno-2026-10.md).
@@ -10,7 +12,7 @@ Desde la raíz del repo:
 
 | Comando | Acción |
 |---|---|
-| `npm ci` | Instala dependencias (solo `astro`) |
+| `npm ci` | Instala dependencias (Astro y herramientas de desarrollo) |
 | `npm run dev` | Servidor local en `localhost:4321` |
 | `npm run build` | Build estático en `dist/` (**versionado**: es lo que despliega DigitalOcean) |
 | `npm run preview` | Sirve el build local |

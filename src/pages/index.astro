@@ -1,4 +1,5 @@
 ---
+import ContactGate from '../components/ContactGate.astro';
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
@@ -162,6 +163,13 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
           </div>
           <p class="contact-mail"><a href={`mailto:${site.email}`}>{site.email}</a></p>
           <p class="contact-hint">{contacto.hint} <span class="sr-only" aria-live="polite" data-copy-status></span></p>
+<form method="post" data-contact>
+  <label>Nombre<input name="name" autocomplete="name" maxlength="100" required /></label>
+  <label>Correo<input name="email" autocomplete="email" type="email" maxlength="254" required /></label>
+  <label>Mensaje<textarea name="message" maxlength="3000" rows="4" required></textarea></label>
+  <button type="submit" class="btn btn--primary" disabled>Enviar mensaje</button>
+  <ContactGate />
+</form>
         </div>
         </div>
       </div>
@@ -295,6 +303,10 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
   .pulse { width: 6px; height: 6px; border-radius: 50%; background: var(--steel-blue); animation: pulse 2.4s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: 0.25; } }
 
+  [data-contact] {display:grid;gap:1rem;margin:1rem 0 0;width:min(100%,36rem);min-width:0;grid-template-columns:minmax(0,1fr);text-align:left}
+  [data-contact] :is(input,textarea){display:block;width:100%;font:inherit;color:inherit;padding:.7rem;border:1px solid currentColor;background:transparent;margin-top:.3rem}
+  [data-contact] button {justify-self:start;cursor:pointer;max-width:100%;white-space:normal}
+  [data-contact] button:disabled {opacity:.65;cursor:not-allowed}
   /* Contacto */
   .contact-frame { --cut: 28px; clip-path: var(--clip); padding: 1px; background: rgba(125, 233, 255, 0.35); }
   .contact {
@@ -304,7 +316,7 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
     background: radial-gradient(ellipse 70% 90% at 100% 0%, rgba(125, 233, 255, 0.09), transparent 60%), var(--surface);
     overflow: hidden;
   }
-  .contact { --btn-bg: var(--surface); }
+  .contact { --btn-bg: var(--surface);grid-template-columns:minmax(0,1fr); }
   .contact .btn { --cut: 12px; }
   .contact .display { max-width: 14ch; font-size: clamp(3rem, 8vw, 6.2rem); }
   .contact-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 0.5rem; }
@@ -314,6 +326,10 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
   .contact-mail a:hover { color: var(--accent); border-color: var(--accent); }
   .contact-hint { color: var(--text-2); font-size: 0.9rem; }
   @media (max-width: 600px) { .contact-actions, .contact-actions .btn { width: 100%; } }
+  @media (max-width: 420px) {
+    .contact .display { font-size: clamp(1.75rem, 9vw, 3rem); overflow-wrap: anywhere; }
+    .contact-actions .btn { padding-inline: .65rem; }
+  }
 
   /* Laboratorio */
   .lab { padding-bottom: var(--section); }
@@ -337,16 +353,7 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
 </style>
 
 <script>
-  // Revelado al entrar en pantalla (una vez)
-  const items = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
-    items.forEach((el) => io.observe(el));
-  } else {
-    items.forEach((el) => el.classList.add('is-in'));
-  }
+
 
   // Copiar correo
   const copyBtn = document.querySelector<HTMLButtonElement>('[data-copy]');
@@ -354,6 +361,7 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
   copyBtn?.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(copyBtn.dataset.copy ?? '');
+      document.dispatchEvent(new CustomEvent("avx-contact",{detail:"email_copy"}));
       copyBtn.textContent = 'Correo copiado';
       if (status) status.textContent = 'Correo copiado';
       setTimeout(() => { copyBtn.textContent = 'Copiar correo'; }, 2200);

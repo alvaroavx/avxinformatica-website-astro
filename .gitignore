@@ -24,3 +24,13 @@ pnpm-debug.log*
 .idea/
 
 # dist/ SÍ se versiona: DigitalOcean despliega el sitio desde esa carpeta.
+
+.dev.vars*
+.env.local
+.env.*.local
+.wrangler/
+
+.env
+.env.*
+!.env.example
+worker/wrangler.private.jsonc

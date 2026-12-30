@@ -143,16 +143,7 @@ import { juegos } from '../../data/site';
 </style>
 
 <script>
-  // Revelado al entrar en pantalla (igual que el home)
-  const items = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
-    items.forEach((el) => io.observe(el));
-  } else {
-    items.forEach((el) => el.classList.add('is-in'));
-  }
+
 
   // Visores: miniaturas vivas dibujadas en canvas, solo mientras se ven.
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');

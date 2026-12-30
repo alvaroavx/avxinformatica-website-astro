@@ -28,6 +28,6 @@ Lee `README.md`, `docs/23-rediseno-2026-10.md` (estado vigente), `docs/README.md
 - Ejecuta `npm run build` desde la raíz del repo al cambiar el sitio y commitea `dist/`: DigitalOcean despliega desde ahí.
 - Actualiza los documentos afectados por cambios funcionales o arquitectónicos.
 
-## Límites conocidos
+## AVX Astro Standard 1.0
 
-No hay API, autenticación, base de datos, migraciones, tests ni infraestructura de despliegue versionada. No los supongas.
+Leer [operación vigente](docs/ESTANDAR.md) antes de editar. Preservar el diseño y los cambios locales. Ejecutar npm run verify y revisar el diff. No desplegar sin autorización.

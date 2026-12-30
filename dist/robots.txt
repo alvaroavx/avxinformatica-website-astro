@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://avx.cl/sitemap.xml

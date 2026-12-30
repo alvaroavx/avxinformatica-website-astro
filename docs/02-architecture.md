@@ -1,3 +1,5 @@
+> Documento anterior a la modernización. Para versión, contenido, contacto, seguridad y pruebas consultar [la guía vigente](ESTANDAR.md).
+
 # Arquitectura
 
 Última revisión documental: 2026-09-10. Estado: reconstruido desde implementación.

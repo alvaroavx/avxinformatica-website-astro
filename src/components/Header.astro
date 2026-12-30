@@ -95,6 +95,7 @@ import { nav } from '../data/site';
       if (!open && focusToggle) toggle.focus();
     };
     toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    document.documentElement.classList.add('menu-ready');
     nav.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setOpen(false); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && header.classList.contains('is-open')) setOpen(false, true); });
     document.addEventListener('click', (e) => { if (!header.contains(e.target as Node)) setOpen(false); });

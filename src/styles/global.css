@@ -155,3 +155,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
+@media(max-width:860px){
+ html:not(.menu-ready) [data-menu-toggle]{display:none}
+ html:not(.menu-ready) header [data-nav]{display:flex;position:static;padding:0}
+ html:not(.menu-ready) header {position:static}
+ html:not(.menu-ready) header .bar {flex-direction:column;align-items:start}
+}

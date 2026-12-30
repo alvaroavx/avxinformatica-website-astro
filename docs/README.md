@@ -1,3 +1,5 @@
+> Documento anterior a la modernización. Para versión, contenido, contacto, seguridad y pruebas consultar [la guía vigente](ESTANDAR.md).
+
 # Documentación IA First
 
 > **Aviso (12-oct-2026):** el sitio fue rediseñado. El estado vigente está en [23-rediseno-2026-10.md](23-rediseno-2026-10.md). Los documentos 00–22 describen el sitio anterior (universo + HUD + Orbitron) y se conservan como referencia histórica.
