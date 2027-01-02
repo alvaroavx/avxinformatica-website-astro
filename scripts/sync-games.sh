@@ -3,10 +3,10 @@
 # Usa HEAD, no el árbol de trabajo: nunca se publica trabajo sin commitear.
 #   Alvaroids -> public/vector-field/  (ruta histórica, se conserva por enlaces existentes)
 #   Beimings  -> public/beimings/
-# Uso: scripts/sync-games.sh [ruta-a-GamesWeb]   (por defecto ~/Code/GamesWeb)
+# Uso: scripts/sync-games.sh [ruta-a-GamesWeb]   (por defecto ~/Code/AVX/juegos)
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
-games="${1:-$HOME/Code/GamesWeb}"
+games="${1:-$HOME/Code/AVX/juegos}"
 
 sync() { # repo destino
   local repo="$games/$1" dest="$root/public/$2" tmp
