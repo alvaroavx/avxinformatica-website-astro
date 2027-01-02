@@ -1,5 +1,7 @@
 # AGENTS.md
 
+> Reglas comunes de la torre de control: `~/Code/AVX/AGENTS.md` (se aplican además de este archivo; ante conflicto manda la regla específica de este repo).
+
 ## Propósito
 
 Sitio estático de presentación de AVX Informática construido con Astro. La evidencia vigente está reconstruida desde el repositorio el 2026-09-10.
